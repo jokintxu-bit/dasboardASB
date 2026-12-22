@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Docente · Jokin Bitorika</title>
+  <style>
+    :root {
+      --bg: #f4f8f7;
+      --surface: #ffffff;
+      --surface-soft: #f7faf9;
+      --teal: #157477;
+      --teal-dark: #0e585a;
+      --teal-soft: #e2f3f3;
+      --teal-border: #bfe2e2;
+      --cream: #fdf4dc;
+      --cream-soft: #fffaf0;
+      --amber: #9c6b17;
+      --amber-border: #f0d797;
+      --purple: #6d28d9;
+      --text: #223036;
+      --muted: #5d6e75;
+      --border: #e4ecea;
+      --danger: #b91c1c;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 2px 10px rgba(21, 116, 119, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Nunito", Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Layout con barra lateral limpia estilo Teacher Life Dashboard */
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        padding: 14px;
+        gap: 16px;
+      }
+    }
+
+    /* Sidebar */
+    aside.sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 18px 14px;
+      position: sticky;
+      top: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      aside.sidebar {
+        position: static;
+      }
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal-soft), var(--cream));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--teal-dark);
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 10px 10px 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-soft);
+      color: var(--teal);
+    }
+
+    .nav-links a.active-pill {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .nav-links a .nav-emoji {
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Main content area */
+    .main-area {
+      min-width: 0;
+    }
+
+    /* Greeting Header */
+    .greeting-header {
+      margin-bottom: 20px;
+      padding: 4px 4px 0;
+    }
+
+    .greeting-date {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin: 0 0 2px;
+    }
+
+    .greeting-title {
+      margin: 0;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .greeting-summary {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Content Grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .icon-circle.teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .icon-circle.cream { background: var(--cream); color: var(--amber); }
+
+    .card-eyebrow {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 1px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .card-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Badges & Counters */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-class { background: var(--teal-soft); color: var(--teal-dark); }
+    .badge-ict { background: #ede9fe; color: var(--purple); }
+    .badge-duty { background: #f1f5f9; color: var(--muted); }
+    .badge-meeting { background: var(--cream); color: var(--amber); }
+    .badge-done { background: #dcfce7; color: #166534; }
+    .badge-round {
+      min-width: 38px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+    }
+
+    /* Week selector */
+    .week-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .week-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      padding: 0 6px;
+    }
+
+    .week-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--muted);
+    }
+
+    .week-tag.is-current {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .week-tag.is-past {
+      background: var(--cream);
+      color: var(--amber);
+    }
+
+    /* Day tabs */
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .day-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .day-tab:hover {
+      border-color: var(--teal-border);
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+    }
+
+    .day-tab.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e9f0ee;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #2ea39d);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Session cards - estilo pastel alegre tipo captura */
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .session-item {
+      border: 1px solid var(--teal-border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      background: #f2fafa;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .session-item.type-ict {
+      background: #f7f4ff;
+      border-color: #ddd6fe;
+    }
+
+    .session-item.type-meeting {
+      background: var(--cream-soft);
+      border-color: var(--amber-border);
+    }
+
+    .session-item.type-duty {
+      background: #f8faf9;
+      border-color: var(--border);
+    }
+
+    .session-item.completed {
+      background: #f4f7f6;
+      border-color: var(--border);
+      opacity: 0.78;
+    }
+
+    .session-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .session-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .session-title-wrap input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .session-time {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid rgba(21, 116, 119, 0.14);
+    }
+
+    .session-item.type-meeting .session-time {
+      color: var(--amber);
+      border-color: rgba(156, 107, 23, 0.22);
+    }
+
+    .session-item.type-ict .session-time {
+      color: var(--purple);
+      border-color: rgba(109, 40, 217, 0.18);
+    }
+
+    .session-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .session-item.completed .session-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .session-note-flag {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--amber);
+      background: var(--cream);
+      border: 1px solid var(--amber-border);
+      padding: 5px 9px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* Active Queue Box inside session cards */
+    .queue-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--teal-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .queue-box.finished {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .queue-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .queue-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+    }
+
+    .queue-box.finished .queue-label {
+      color: #166534;
+    }
+
+    .queue-current-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .queue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Fields */
+    .session-fields {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .session-fields {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-group label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      border: 1px solid rgba(34, 48, 54, 0.12);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.9);
+      resize: vertical;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: #fff;
+    }
+
+    .session-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn-link {
+      text-decoration: none;
+      background: var(--purple);
+      color: #fff;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-link:hover {
+      opacity: 0.92;
+    }
+
+    .btn-advance {
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-advance:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-step-back {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-step-back:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: var(--teal-border);
+    }
+
+    .btn-cal {
+      border: 1px solid var(--teal-border);
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-cal:hover {
+      background: #d0ebeb;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    /* Tasks */
+    .task-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .task-form-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .task-form input[type="text"],
+    .task-form select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .task-form input[type="text"] { flex: 1; }
+
+    .task-section-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 12px 0 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-hoy {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .pill-semana {
+      background: var(--cream);
+      color: var(--amber);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #f3f9f9;
+    }
+
+    .task-item.is-semana {
+      background: var(--cream-soft);
+      border-color: #f3e4bd;
+    }
+
+    .task-item label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .task-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .task-item.done {
+      background: #f7f9f9;
+      border-color: var(--border);
+    }
+
+    .task-item.done label span {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .btn-del {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px 5px;
+    }
+
+    .btn-del:hover {
+      color: var(--danger);
+    }
+
+    /* Queue manager card */
+    .course-select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .queue-editor-help {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .queue-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .queue-editor-item {
+      display: grid;
+      grid-template-columns: 22px 1fr auto;
+      gap: 7px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .queue-editor-item.is-current {
+      border-color: var(--teal-border);
+      background: var(--teal-soft);
+    }
+
+    .queue-editor-item.is-past {
+      opacity: 0.55;
+    }
+
+    .queue-editor-idx {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      text-align: center;
+    }
+
+    .queue-editor-meta {
+      overflow: hidden;
+    }
+
+    .queue-editor-meta strong {
+      display: block;
+      font-size: 0.83rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .queue-editor-meta span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .queue-add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .queue-add-form input {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      background: var(--surface-soft);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 22px;
+      padding: 10px 4px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--teal-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(14, 88, 90, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .empty-msg {
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA LATERAL CON ACCESOS RÁPIDOS -->
+    <aside class="sidebar" aria-label="Accesos rápidos">
+      <div class="sidebar-brand">
+        <div class="brand-icon" aria-hidden="true">☀️</div>
+        <div class="brand-text">
+          <strong>Mi Dashboard Docente</strong>
+          <span>American School of Bilbao</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section-title">Vista</div>
+      <nav class="nav-links">
+        <a href="#titulo-clases" class="active-pill"><span class="nav-emoji">📅</span> Hoy y semana</a>
+        <a href="#titulo-admin"><span class="nav-emoji">✅</span> Tareas admin</a>
+        <a href="#titulo-secuencias"><span class="nav-emoji">📚</span> Secuencias</a>
+      </nav>
+
+      <div class="sidebar-section-title">Mis herramientas</div>
+      <nav class="nav-links">
+        <a href="https://web2.alexiaedu.com/ACWeb/LogOn.aspx?key=0yFHSPmyBJg%3d" target="_blank" rel="noopener"><span class="nav-emoji">🏫</span> Alexia</a>
+        <a href="https://gemini.google.com" target="_blank" rel="noopener"><span class="nav-emoji">✨</span> Gemini</a>
+        <a href="https://classroom.google.com" target="_blank" rel="noopener"><span class="nav-emoji">🎓</span> Classroom</a>
+        <a href="https://drive.google.com" target="_blank" rel="noopener"><span class="nav-emoji">📁</span> Drive</a>
+        <a href="https://mail.google.com" target="_blank" rel="noopener"><span class="nav-emoji">✉️</span> Gmail</a>
+        <a href="https://calendar.google.com" target="_blank" rel="noopener"><span class="nav-emoji">🗓️</span> Calendar</a>
+        <a href="https://calendar.google.com/calendar/u/0/r/tasks" target="_blank" rel="noopener"><span class="nav-emoji">☑️</span> Google Tasks</a>
+        <a href="https://intervals.icu" target="_blank" rel="noopener"><span class="nav-emoji">📈</span> Intervals.icu</a>
+      </nav>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-area">
+      <header class="greeting-header">
+        <p class="greeting-date" id="today-label">CARGANDO FECHA...</p>
+        <h1 class="greeting-title">¡Hola, Jokin!</h1>
+        <p class="greeting-summary" id="greeting-summary">Cargando tu resumen de hoy...</p>
+      </header>
+
+      <div class="content-grid">
+        <!-- COLUMNA IZQUIERDA: SESIONES DE CLASE -->
+        <section class="card" aria-labelledby="titulo-clases">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="icon-circle teal" aria-hidden="true">📖</div>
+              <div>
+                <span class="card-eyebrow">En clase</span>
+                <h2 id="titulo-clases">Planificación por sesión</h2>
+              </div>
+            </div>
+            <span class="badge badge-done" id="session-counter">0 / 0 completadas</span>
+          </div>
+
+          <!-- Selector de semana con historial independiente -->
+          <div class="week-bar">
+            <div class="week-nav">
+              <button type="button" class="btn-ghost" id="btn-prev-week" title="Semana anterior">← Anterior</button>
+              <span class="week-label" id="week-label">Semana...</span>
+              <button type="button" class="btn-ghost" id="btn-next-week" title="Semana siguiente">Siguiente →</button>
+            </div>
+            <div class="week-nav">
+              <span class="week-tag is-current" id="week-tag">Semana actual</span>
+              <button type="button" class="btn-ghost" id="btn-today-week">Ir a hoy</button>
+            </div>
+          </div>
+
+          <div class="day-tabs" id="day-tabs" role="tablist"></div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="day-subtitle">Sesiones del día</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="session-list" id="session-list"></div>
+        </section>
+
+        <!-- COLUMNA DERECHA: TAREAS + SECUENCIAS -->
+        <div class="right-stack">
+          <!-- Tareas administrativas -->
+          <section class="card" aria-labelledby="titulo-admin">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="icon-circle cream" aria-hidden="true">📋</div>
+                <div>
+                  <span class="card-eyebrow">Prioridades</span>
+                  <h2 id="titulo-admin">Tareas administrativas</h2>
+                </div>
+              </div>
+              <div class="card-header-actions">
+                <a href="https://calendar.google.com/calendar/u/0/r/tasks" target="_blank" rel="noopener" class="btn-cal">Google Tasks ↗</a>
+                <span class="badge-round" id="task-counter">0</span>
+              </div>
+            </div>
+
+            <form class="task-form" id="task-form">
+              <input type="text" id="task-input" placeholder="Añadir tarea local (acta, correo, gestión TIC...)" required />
+              <div class="task-form-row">
+                <select id="task-priority" aria-label="Prioridad">
+                  <option value="hoy">Urgente hoy</option>
+                  <option value="semana">Esta semana</option>
+                </select>
+                <button type="submit" class="btn-primary">Añadir</button>
+              </div>
+            </form>
+
+            <div class="task-section-label"><span class="pill-hoy">HOY</span> Urgente hoy</div>
+            <ul class="task-list" id="task-list-hoy"></ul>
+
+            <div class="task-section-label"><span class="pill-semana">SEMANA</span> Esta semana</div>
+            <ul class="task-list" id="task-list-semana"></ul>
+          </section>
+
+          <!-- Gestor de secuencias de sesiones -->
+          <section class="card" aria-labelledby="titulo-secuencias">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="icon-circle teal" aria-hidden="true">🔗</div>
+                <div>
+                  <span class="card-eyebrow">Organización</span>
+                  <h2 id="titulo-secuencias">Secuencia por curso</h2>
+                </div>
+              </div>
+              <span class="badge badge-class" id="queue-progress-badge">1 / 1</span>
+            </div>
+
+            <select class="course-select" id="course-select" aria-label="Seleccionar curso">
+              <option value="G3_LENGUA">Lengua Castellana (G3)</option>
+              <option value="G4_LENGUA">Lengua Castellana (G4)</option>
+              <option value="G5_LENGUA">Lengua Castellana (G5)</option>
+              <option value="G3_ICT">ICT (G3)</option>
+              <option value="G4_ICT">ICT (G4)</option>
+              <option value="G5_ICT">ICT (G5)</option>
+            </select>
+
+            <p class="queue-editor-help">
+              La sesión activa se mantiene fija hasta que pulses <strong>«Terminada → Siguiente»</strong> en tu clase del día o aquí mismo.
+            </p>
+
+            <div class="queue-editor-list" id="queue-editor-list"></div>
+
+            <form class="queue-add-form" id="queue-add-form">
+              <input type="text" id="queue-new-title" placeholder="Nombre (ej. SdA 4 · Sesión 5)" required />
+              <input type="url" id="queue-new-url" placeholder="Enlace https://sites.google.com/..." required />
+              <button type="submit" class="btn-primary">Añadir sesión a la secuencia</button>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <footer>
+        <span>Cada semana guarda sus propias notas y casillas automáticamente en este navegador (localStorage).</span>
+        <div class="footer-actions">
+          <button type="button" class="btn-ghost" id="btn-export">Exportar copia (.json)</button>
+          <label class="btn-ghost" style="cursor:pointer;">
+            Importar copia
+            <input type="file" id="input-import" accept=".json" style="display:none;" />
+          </label>
+          <button type="button" class="btn-ghost" id="btn-reset-checks">Limpiar checks de esta semana</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'jokin_teacher_dashboard_v3';
+
+    const DEFAULT_SCHEDULE = {
+      lunes: [
+        { id: 'lun-1', time: '08:15–08:30', title: 'Pre-school Duty', type: 'duty', objective: '', material: '', continuity: '' },
+        { id: 'lun-2', time: '08:30–09:15', title: 'Lengua Castellana (G4)', type: 'class', courseKey: 'G4_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'lun-3', time: '10:00–10:45', title: 'Lengua Castellana (G5)', type: 'class', courseKey: 'G5_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'lun-4', time: '11:05–11:50', title: 'ICT · Information, Media & Tech (G5)', type: 'ict', courseKey: 'G5_ICT', objective: '', material: '', continuity: '' },
+        { id: 'lun-5', time: '12:00–12:45', title: 'Reunión Jokin / Jenny', type: 'meeting', objective: 'Revisar notas compartidas', material: 'Notes - Jokin / Jenny', continuity: '' },
+        { id: 'lun-6', time: '12:55–13:15', title: 'Afternoon Duty', type: 'duty', objective: '', material: '', continuity: '' },
+        { id: 'lun-7', time: '13:15–14:00', title: 'Lengua Castellana (G3)', type: 'class', courseKey: 'G3_LENGUA', objective: '', material: '', continuity: '' }
+      ],
+      martes: [
+        { id: 'mar-1', time: '08:15–08:30', title: 'Pre-school Duty', type: 'duty', objective: '', material: '', continuity: '' },
+        { id: 'mar-2', time: '08:30–09:15', title: 'Lengua Castellana (G3)', type: 'class', courseKey: 'G3_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'mar-3', time: '10:00–10:45', title: 'Lengua Castellana (G5)', type: 'class', courseKey: 'G5_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'mar-4', time: '10:45–11:05', title: 'Morning Duty', type: 'duty', objective: '', material: '', continuity: '' },
+        { id: 'mar-5', time: '11:05–11:50', title: 'ICT · Information, Media & Tech (G3)', type: 'ict', courseKey: 'G3_ICT', objective: '', material: '', continuity: '' },
+        { id: 'mar-6', time: '11:50–12:35', title: 'Lengua Castellana (G4)', type: 'class', courseKey: 'G4_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'mar-7', time: '14:00–14:20', title: 'Entrevista (HorarioPersonal)', type: 'meeting', objective: '', material: '', continuity: '' }
+      ],
+      miercoles: [
+        { id: 'mie-1', time: '10:00–10:45', title: 'Reunión profesores especialistas', type: 'meeting', flag: 'Coincide con Lengua Castellana (G4) en Google Calendar — verifica si la sustituye.', objective: '', material: '', continuity: '' },
+        { id: 'mie-2', time: '10:00–10:45', title: 'Lengua Castellana (G4)', type: 'class', courseKey: 'G4_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'mie-3', time: '10:45–11:05', title: 'Morning Duty', type: 'duty', objective: '', material: '', continuity: '' },
+        { id: 'mie-4', time: '11:05–11:50', title: 'Lengua Castellana (G3)', type: 'class', courseKey: 'G3_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'mie-5', time: '13:15–14:00', title: 'ICT · Information, Media & Tech (G4)', type: 'ict', courseKey: 'G4_ICT', objective: '', material: '', continuity: '' },
+        { id: 'mie-6', time: '14:45–15:30', title: 'Lengua Castellana (G5)', type: 'class', courseKey: 'G5_LENGUA', objective: '', material: '', continuity: '' }
+      ],
+      jueves: [
+        { id: 'jue-1', time: '08:30–09:15', title: 'Lengua Castellana (G4)', type: 'class', courseKey: 'G4_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'jue-2', time: '09:15–10:00', title: 'Lengua Castellana (G5)', type: 'class', courseKey: 'G5_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'jue-3', time: '10:00–10:45', title: 'Admin Team Meeting', type: 'meeting', objective: 'Revisar puntos del documento continuo SLT / Admin', material: 'Notes - SLT / Admin Team Meeting', continuity: '' },
+        { id: 'jue-4', time: '10:45–11:05', title: 'Morning Duty', type: 'duty', objective: '', material: '', continuity: '' },
+        { id: 'jue-5', time: '11:50–12:35', title: 'ICT · Information, Media & Tech (G4)', type: 'ict', courseKey: 'G4_ICT', objective: '', material: '', continuity: '' },
+        { id: 'jue-6', time: '14:00–14:45', title: 'Lengua Castellana (G3)', type: 'class', courseKey: 'G3_LENGUA', objective: '', material: '', continuity: '' }
+      ],
+      viernes: [
+        { id: 'vie-1', time: '08:15–08:35', title: 'Entrevista (HorarioPersonal)', type: 'meeting', objective: '', material: '', continuity: '' },
+        { id: 'vie-2', time: '10:00–10:45', title: 'Lengua Castellana (G3)', type: 'class', courseKey: 'G3_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'vie-3', time: '11:05–11:50', title: 'Lengua Castellana (G5)', type: 'class', courseKey: 'G5_LENGUA', objective: '', material: '', continuity: '' },
+        { id: 'vie-4', time: '11:50–12:35', title: 'ICT · Information, Media & Tech (G5)', type: 'ict', courseKey: 'G5_ICT', objective: '', material: '', continuity: '' },
+        { id: 'vie-5', time: '12:35–12:55', title: 'Lunch Duty', type: 'duty', objective: '', material: '', continuity: '' },
+        { id: 'vie-6', time: '14:45–15:30', title: 'Lengua Castellana (G4)', type: 'class', courseKey: 'G4_LENGUA', objective: '', material: '', continuity: '' }
+      ]
+    };
+
+    const DEFAULT_QUEUES = {
+      G3_LENGUA: {
+        currentIndex: 0,
+        items: [
+          { title: 'L3 · SdA 4 · Sesión 1', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-3/l3-sda-4?authuser=0' },
+          { title: 'L3 · SdA 4 · Sesión 2', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-3/l3-sda-4?authuser=0' },
+          { title: 'L3 · SdA 4 · Sesión 3', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-3/l3-sda-4?authuser=0' },
+          { title: 'L3 · SdA 4 · Sesión 4', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-3/l3-sda-4?authuser=0' }
+        ]
+      },
+      G4_LENGUA: {
+        currentIndex: 0,
+        items: [
+          { title: 'L4 · SdA 4 · Sesión 1', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-4/l4-sda-4?authuser=0' },
+          { title: 'L4 · SdA 4 · Sesión 2', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-4/l4-sda-4?authuser=0' },
+          { title: 'L4 · SdA 4 · Sesión 3', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-4/l4-sda-4?authuser=0' },
+          { title: 'L4 · SdA 4 · Sesión 4', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-4/l4-sda-4?authuser=0' }
+        ]
+      },
+      G5_LENGUA: {
+        currentIndex: 0,
+        items: [
+          { title: 'L5 · SdA 4 · Sesión 1', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-5/l5-sda-4?authuser=0' },
+          { title: 'L5 · SdA 4 · Sesión 2', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-5/l5-sda-4?authuser=0' },
+          { title: 'L5 · SdA 4 · Sesión 3', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-5/l5-sda-4?authuser=0' },
+          { title: 'L5 · SdA 4 · Sesión 4', url: 'https://sites.google.com/asob.es/webdetextolengua/curso-5/l5-sda-4?authuser=0' }
+        ]
+      },
+      G3_ICT: { currentIndex: 0, items: [] },
+      G4_ICT: { currentIndex: 0, items: [] },
+      G5_ICT: { currentIndex: 0, items: [] }
+    };
+
+    const DAY_LABELS = {
+      lunes: 'Lunes',
+      martes: 'Martes',
+      miercoles: 'Miércoles',
+      jueves: 'Jueves',
+      viernes: 'Viernes'
+    };
+
+    const DAY_OFFSETS = { lunes: 0, martes: 1, miercoles: 2, jueves: 3, viernes: 4 };
+
+    const DEFAULT_TASKS = [
+      { id: 't1', text: 'Revisar correos pendientes del departamento TIC', priority: 'hoy', done: false },
+      { id: 't2', text: 'Regenerar API Key de Intervals.icu por seguridad', priority: 'hoy', done: false },
+      { id: 't3', text: 'Preparar notas de la próxima reunión SLT / Admin', priority: 'semana', done: false },
+      { id: 't4', text: 'Actualizar bitácora semanal en Google Calendar', priority: 'semana', done: false }
+    ];
+
+    function formatISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getMondayISO(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const diff = (d.getDay() + 6) % 7;
+      d.setDate(d.getDate() - diff);
+      return formatISO(d);
+    }
+
+    function shiftWeekISO(mondayISO, deltaWeeks) {
+      const d = parseISO(mondayISO);
+      d.setDate(d.getDate() + deltaWeeks * 7);
+      return formatISO(d);
+    }
+
+    function getWeekRangeLabel(mondayISO) {
+      const mon = parseISO(mondayISO);
+      const fri = new Date(mon);
+      fri.setDate(mon.getDate() + 4);
+      const optsShort = { day: 'numeric', month: 'short' };
+      const optsYear = { day: 'numeric', month: 'short', year: 'numeric' };
+      if (mon.getMonth() === fri.getMonth() && mon.getFullYear() === fri.getFullYear()) {
+        return `${mon.getDate()}–${fri.toLocaleDateString('es-ES', optsYear)}`;
+      }
+      return `${mon.toLocaleDateString('es-ES', optsShort)} – ${fri.toLocaleDateString('es-ES', optsYear)}`;
+    }
+
+    function getDayShortDate(mondayISO, dayKey) {
+      const d = parseISO(mondayISO);
+      d.setDate(d.getDate() + DAY_OFFSETS[dayKey]);
+      return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+    }
+
+    function getDefaultWeekData() {
+      return {
+        schedule: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),
+        completedSessions: {}
+      };
+    }
+
+    function getDefaultState() {
+      const currentMonday = getMondayISO(new Date());
+      return {
+        weeks: {
+          [currentMonday]: getDefaultWeekData()
+        },
+        queues: JSON.parse(JSON.stringify(DEFAULT_QUEUES)),
+        tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS))
+      };
+    }
+
+    function loadState() {
+      const currentMonday = getMondayISO(new Date());
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+
+        let weeks = parsed.weeks;
+        if (!weeks || typeof weeks !== 'object') {
+          weeks = {
+            [currentMonday]: {
+              schedule: parsed.schedule || JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),
+              completedSessions: parsed.completedSessions || {}
+            }
+          };
+        }
+        if (!weeks[currentMonday]) {
+          weeks[currentMonday] = getDefaultWeekData();
+        }
+
+        return {
+          weeks,
+          queues: parsed.queues || JSON.parse(JSON.stringify(DEFAULT_QUEUES)),
+          tasks: parsed.tasks || JSON.parse(JSON.stringify(DEFAULT_TASKS))
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function ensureWeekData(weekKey) {
+      if (!state.weeks[weekKey]) {
+        state.weeks[weekKey] = getDefaultWeekData();
+      }
+      return state.weeks[weekKey];
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function getTodayKey() {
+      const map = { 1: 'lunes', 2: 'martes', 3: 'miercoles', 4: 'jueves', 5: 'viernes' };
+      return map[new Date().getDay()] || 'lunes';
+    }
+
+    function getTodayISO() {
+      return formatISO(new Date());
+    }
+
+    function buildGoogleCalendarUrl(weekMondayISO, dayKey, cur, isDone) {
+      const q = cur.courseKey ? state.queues[cur.courseKey] : null;
+      const activeItem = (q && q.currentIndex < q.items.length) ? q.items[q.currentIndex] : null;
+      const activeLabel = activeItem ? activeItem.title : '';
+
+      const eventTitle = activeLabel ? `${cur.title} · ${activeLabel}` : cur.title;
+
+      const lines = [
+        `• Contenidos trabajados: ${cur.objective || activeLabel || '(sin completar)'}`,
+        `• Material / Actividades: ${cur.material || (activeItem ? activeItem.url : '(sin completar)')}`,
+        `• Estado / Continuidad: ${cur.continuity || (isDone ? 'Sesión completada' : 'Pendiente')}`
+      ];
+      const details = lines.join('\n');
+
+      const target = parseISO(weekMondayISO);
+      target.setDate(target.getDate() + DAY_OFFSETS[dayKey]);
+      const ymd = `${target.getFullYear()}${String(target.getMonth() + 1).padStart(2, '0')}${String(target.getDate()).padStart(2, '0')}`;
+
+      const timeParts = String(cur.time || '').split(/[–-]/);
+      let datesParam = '';
+      if (timeParts.length === 2) {
+        const startHHMM = timeParts[0].trim().replace(':', '');
+        const endHHMM = timeParts[1].trim().replace(':', '');
+        datesParam = `${ymd}T${startHHMM}00/${ymd}T${endHHMM}00`;
+      } else {
+        datesParam = `${ymd}/${ymd}`;
+      }
+
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: eventTitle,
+        dates: datesParam,
+        ctz: 'Europe/Madrid',
+        details: details
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    let state = loadState();
+    const todayMondayISO = getMondayISO(new Date());
+    let currentWeekISO = todayMondayISO;
+    let currentDay = getTodayKey();
+    let selectedCourse = 'G3_LENGUA';
+
+    function renderHeaderDate() {
+      const opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      const str = new Date().toLocaleDateString('es-ES', opts);
+      document.getElementById('today-label').textContent = str.toUpperCase();
+    }
+
+    function updateGreetingSummary() {
+      const weekData = ensureWeekData(currentWeekISO);
+      const sessions = weekData.schedule[currentDay] || [];
+      const pendingSessions = sessions.filter(s => !weekData.completedSessions[s.id]).length;
+      const pendingTasks = state.tasks.filter(t => !t.done).length;
+      const sLabel = pendingSessions === 1 ? 'sesión pendiente' : 'sesiones pendientes';
+      const tLabel = pendingTasks === 1 ? 'tarea administrativa' : 'tareas administrativas';
+      document.getElementById('greeting-summary').textContent = `${pendingSessions} ${sLabel} en este día · ${pendingTasks} ${tLabel} por hacer`;
+    }
+
+    function renderWeekBar() {
+      document.getElementById('week-label').textContent = getWeekRangeLabel(currentWeekISO);
+      const tag = document.getElementById('week-tag');
+      const todayBtn = document.getElementById('btn-today-week');
+
+      if (currentWeekISO === todayMondayISO) {
+        tag.textContent = 'Semana actual';
+        tag.className = 'week-tag is-current';
+        todayBtn.style.display = 'none';
+      } else if (currentWeekISO < todayMondayISO) {
+        tag.textContent = 'Archivo anterior';
+        tag.className = 'week-tag is-past';
+        todayBtn.style.display = 'inline-flex';
+      } else {
+        tag.textContent = 'Semana futura';
+        tag.className = 'week-tag';
+        todayBtn.style.display = 'inline-flex';
+      }
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('day-tabs');
+      wrap.innerHTML = '';
+      const isCurrentWeek = currentWeekISO === todayMondayISO;
+      const todayKey = getTodayKey();
+
+      Object.keys(DAY_LABELS).forEach(key => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day-tab' + (key === currentDay ? ' active' : '');
+        const dateLabel = getDayShortDate(currentWeekISO, key);
+        const isToday = isCurrentWeek && key === todayKey;
+        btn.textContent = `${DAY_LABELS[key]} ${dateLabel}${isToday ? ' · Hoy' : ''}`;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', key === currentDay ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          currentDay = key;
+          renderTabs();
+          renderSessions();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function typeBadge(type) {
+      if (type === 'class') return '<span class="badge badge-class">Clase</span>';
+      if (type === 'ict') return '<span class="badge badge-ict">ICT</span>';
+      if (type === 'meeting') return '<span class="badge badge-meeting">Reunión</span>';
+      return '<span class="badge badge-duty">Guardia</span>';
+    }
+
+    function advanceCourse(courseKey, markSessionId) {
+      const q = state.queues[courseKey];
+      if (!q || !q.items.length) return;
+      if (q.currentIndex < q.items.length) {
+        q.currentIndex++;
+      }
+      if (markSessionId) {
+        const weekData = ensureWeekData(currentWeekISO);
+        weekData.completedSessions[markSessionId] = true;
+      }
+      saveState();
+      renderSessions();
+      renderQueueEditor();
+      if (q.currentIndex >= q.items.length) {
+        showToast('¡Secuencia completada! Añade la siguiente SdA en el panel derecho.');
+      } else {
+        showToast(`Avanzado a: ${q.items[q.currentIndex].title}`);
+      }
+    }
+
+    function stepBackCourse(courseKey) {
+      const q = state.queues[courseKey];
+      if (!q || q.currentIndex <= 0) return;
+      q.currentIndex--;
+      saveState();
+      renderSessions();
+      renderQueueEditor();
+      showToast(`Vuelto a: ${q.items[q.currentIndex].title}`);
+    }
+
+    function buildQueueBox(session) {
+      if (!session.courseKey) return null;
+      const q = state.queues[session.courseKey];
+      if (!q || !q.items.length) return null;
+
+      const box = document.createElement('div');
+      const isFinished = q.currentIndex >= q.items.length;
+      box.className = 'queue-box' + (isFinished ? ' finished' : '');
+
+      if (isFinished) {
+        box.innerHTML = `
+          <div class="queue-info">
+            <span class="queue-label">Secuencia completada (${q.items.length}/${q.items.length})</span>
+            <span class="queue-current-title">No hay más sesiones en la cola</span>
+          </div>
+          <div class="queue-actions">
+            <button type="button" class="btn-step-back">← Volver a la última</button>
+          </div>
+        `;
+        box.querySelector('.btn-step-back').addEventListener('click', () => stepBackCourse(session.courseKey));
+      } else {
+        const current = q.items[q.currentIndex];
+        box.innerHTML = `
+          <div class="queue-info">
+            <span class="queue-label">Sesión activa (${q.currentIndex + 1} de ${q.items.length})</span>
+            <span class="queue-current-title">${escapeHtml(current.title)}</span>
+          </div>
+          <div class="queue-actions">
+            <a href="${escapeAttr(current.url)}" target="_blank" rel="noopener" class="btn-link">▶ Abrir sesión</a>
+            <button type="button" class="btn-advance">✓ Terminada → Siguiente</button>
+            ${q.currentIndex > 0 ? '<button type="button" class="btn-step-back" title="Volver a la sesión anterior">←</button>' : ''}
+          </div>
+        `;
+        box.querySelector('.btn-advance').addEventListener('click', () => advanceCourse(session.courseKey, session.id));
+        const backBtn = box.querySelector('.btn-step-back');
+        if (backBtn) backBtn.addEventListener('click', () => stepBackCourse(session.courseKey));
+      }
+
+      return box;
+    }
+
+    function renderSessions() {
+      const weekData = ensureWeekData(currentWeekISO);
+      const list = document.getElementById('session-list');
+      list.innerHTML = '';
+      const sessions = weekData.schedule[currentDay] || [];
+      let doneCount = 0;
+
+      sessions.forEach((s, idx) => {
+        const isDone = !!weekData.completedSessions[s.id];
+        if (isDone) doneCount++;
+
+        const item = document.createElement('article');
+        item.className = `session-item type-${s.type}` + (isDone ? ' completed' : '');
+
+        item.innerHTML = `
+          <div class="session-top">
+            <div class="session-title-wrap">
+              <input type="checkbox" ${isDone ? 'checked' : ''} aria-label="Marcar ${s.title} como completada" />
+              <span class="session-time">${s.time}</span>
+              <span class="session-name">${s.title}</span>
+            </div>
+            ${typeBadge(s.type)}
+          </div>
+          ${s.flag ? `<div class="session-note-flag">⚠️ ${s.flag}</div>` : ''}
+          <div class="queue-slot"></div>
+          <div class="session-fields">
+            <div class="field-group">
+              <label>Objetivo / Bloque</label>
+              <input type="text" data-field="objective" value="${escapeAttr(s.objective)}" placeholder="Ej. Bloque 1–2: Activación y modelado" />
+            </div>
+            <div class="field-group">
+              <label>Material o enlace extra</label>
+              <input type="text" data-field="material" value="${escapeAttr(s.material)}" placeholder="Ej. Diapositivas + Ficha" />
+            </div>
+            <div class="field-group full">
+              <label>Punto de continuidad / Notas rápidas</label>
+              <textarea rows="1" data-field="continuity" placeholder="Hasta dónde llegaste y qué retomar en la próxima sesión...">${escapeHtml(s.continuity)}</textarea>
+            </div>
+          </div>
+          <div class="session-actions">
+            <button type="button" class="btn-ghost btn-copy-cal">Copiar resumen</button>
+            <button type="button" class="btn-cal btn-create-cal">Crear evento en Calendar ↗</button>
+          </div>
+        `;
+
+        const queueBox = buildQueueBox(s);
+        if (queueBox) item.querySelector('.queue-slot').appendChild(queueBox);
+
+        const checkbox = item.querySelector('input[type="checkbox"]');
+        checkbox.addEventListener('change', () => {
+          weekData.completedSessions[s.id] = checkbox.checked;
+          saveState();
+          renderSessions();
+        });
+
+        item.querySelectorAll('[data-field]').forEach(el => {
+          el.addEventListener('input', () => {
+            weekData.schedule[currentDay][idx][el.dataset.field] = el.value;
+            saveState();
+          });
+        });
+
+        item.querySelector('.btn-copy-cal').addEventListener('click', () => {
+          const cur = weekData.schedule[currentDay][idx];
+          const q = cur.courseKey ? state.queues[cur.courseKey] : null;
+          const activeLabel = (q && q.currentIndex < q.items.length) ? q.items[q.currentIndex].title : '';
+          const text = [
+            `• Contenidos trabajados: ${cur.objective || activeLabel || '(sin completar)'}`,
+            `• Material / Actividades: ${cur.material || '(sin completar)'}`,
+            `• Estado / Continuidad: ${cur.continuity || (weekData.completedSessions[cur.id] ? 'Sesión completada' : 'Pendiente')}`
+          ].join('\n');
+          navigator.clipboard?.writeText(text).then(
+            () => showToast('Resumen copiado para pegar en Google Calendar'),
+            () => showToast('No se pudo copiar automáticamente')
+          );
+        });
+
+        item.querySelector('.btn-create-cal').addEventListener('click', () => {
+          const cur = weekData.schedule[currentDay][idx];
+          const url = buildGoogleCalendarUrl(currentWeekISO, currentDay, cur, !!weekData.completedSessions[cur.id]);
+          window.open(url, '_blank', 'noopener');
+        });
+
+        list.appendChild(item);
+      });
+
+      const pct = sessions.length ? Math.round((doneCount / sessions.length) * 100) : 0;
+      document.getElementById('session-counter').textContent = `${doneCount} / ${sessions.length} completadas`;
+      document.getElementById('day-subtitle').textContent = `Sesiones del ${DAY_LABELS[currentDay].toLowerCase()} (${getDayShortDate(currentWeekISO, currentDay)})`;
+      document.getElementById('progress-pct').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      updateGreetingSummary();
+    }
+
+    function renderQueueEditor() {
+      const wrap = document.getElementById('queue-editor-list');
+      const badge = document.getElementById('queue-progress-badge');
+      wrap.innerHTML = '';
+
+      if (!state.queues[selectedCourse]) {
+        state.queues[selectedCourse] = { currentIndex: 0, items: [] };
+      }
+      const q = state.queues[selectedCourse];
+      const total = q.items.length;
+      const shownIdx = total ? Math.min(q.currentIndex + 1, total) : 0;
+      badge.textContent = total ? (q.currentIndex >= total ? `Hecho (${total}/${total})` : `${shownIdx} / ${total}`) : 'Vacía';
+
+      if (!total) {
+        wrap.innerHTML = '<div class="empty-msg">Añade sesiones con su enlace para que aparezcan en tus clases de este curso.</div>';
+        return;
+      }
+
+      q.items.forEach((it, idx) => {
+        const isCurrent = idx === q.currentIndex;
+        const isPast = idx < q.currentIndex;
+        const row = document.createElement('div');
+        row.className = 'queue-editor-item' + (isCurrent ? ' is-current' : '') + (isPast ? ' is-past' : '');
+        row.innerHTML = `
+          <span class="queue-editor-idx">${isPast ? '✓' : idx + 1}</span>
+          <div class="queue-editor-meta">
+            <strong>${escapeHtml(it.title)}</strong>
+            <span>${escapeHtml(it.url)}</span>
+          </div>
+          <div style="display:flex;gap:4px;">
+            ${!isCurrent ? '<button type="button" class="btn-ghost btn-set-cur" title="Fijar como sesión actual">Activar</button>' : ''}
+            <button type="button" class="btn-del" title="Eliminar">✕</button>
+          </div>
+        `;
+
+        const setBtn = row.querySelector('.btn-set-cur');
+        if (setBtn) {
+          setBtn.addEventListener('click', () => {
+            q.currentIndex = idx;
+            saveState();
+            renderSessions();
+            renderQueueEditor();
+            showToast(`Sesión activa: ${it.title}`);
+          });
+        }
+
+        row.querySelector('.btn-del').addEventListener('click', () => {
+          q.items.splice(idx, 1);
+          if (q.currentIndex > idx) q.currentIndex--;
+          if (q.currentIndex > q.items.length) q.currentIndex = q.items.length;
+          saveState();
+          renderSessions();
+          renderQueueEditor();
+        });
+
+        wrap.appendChild(row);
+      });
+    }
+
+    function renderTasks() {
+      const hoyList = document.getElementById('task-list-hoy');
+      const semList = document.getElementById('task-list-semana');
+      hoyList.innerHTML = '';
+      semList.innerHTML = '';
+
+      let doneCount = 0;
+      let hoyCount = 0;
+      let semCount = 0;
+
+      state.tasks.forEach(t => {
+        if (t.done) doneCount++;
+        const li = document.createElement('li');
+        li.className = 'task-item' + (t.priority === 'semana' ? ' is-semana' : '') + (t.done ? ' done' : '');
+        li.innerHTML = `
+          <label>
+            <input type="checkbox" ${t.done ? 'checked' : ''} />
+            <span>${escapeHtml(t.text)}</span>
+          </label>
+          <button type="button" class="btn-del" title="Eliminar tarea" aria-label="Eliminar">✕</button>
+        `;
+
+        li.querySelector('input').addEventListener('change', e => {
+          t.done = e.target.checked;
+          saveState();
+          renderTasks();
+        });
+
+        li.querySelector('.btn-del').addEventListener('click', () => {
+          state.tasks = state.tasks.filter(x => x.id !== t.id);
+          saveState();
+          renderTasks();
+        });
+
+        if (t.priority === 'hoy') {
+          hoyList.appendChild(li);
+          hoyCount++;
+        } else {
+          semList.appendChild(li);
+          semCount++;
+        }
+      });
+
+      if (!hoyCount) hoyList.innerHTML = '<li class="empty-msg">Sin tareas urgentes para hoy.</li>';
+      if (!semCount) semList.innerHTML = '<li class="empty-msg">Sin tareas semanales pendientes.</li>';
+      document.getElementById('task-counter').textContent = `${doneCount}/${state.tasks.length}`;
+      updateGreetingSummary();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, '&quot;');
+    }
+
+    function switchWeek(newMondayISO) {
+      currentWeekISO = newMondayISO;
+      ensureWeekData(currentWeekISO);
+      saveState();
+      renderWeekBar();
+      renderTabs();
+      renderSessions();
+    }
+
+    document.getElementById('btn-prev-week').addEventListener('click', () => {
+      switchWeek(shiftWeekISO(currentWeekISO, -1));
+    });
+
+    document.getElementById('btn-next-week').addEventListener('click', () => {
+      switchWeek(shiftWeekISO(currentWeekISO, 1));
+    });
+
+    document.getElementById('btn-today-week').addEventListener('click', () => {
+      currentDay = getTodayKey();
+      switchWeek(todayMondayISO);
+    });
+
+    document.getElementById('course-select').addEventListener('change', e => {
+      selectedCourse = e.target.value;
+      renderQueueEditor();
+    });
+
+    document.getElementById('queue-add-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const titleEl = document.getElementById('queue-new-title');
+      const urlEl = document.getElementById('queue-new-url');
+      const title = titleEl.value.trim();
+      const url = urlEl.value.trim();
+      if (!title || !url) return;
+      if (!state.queues[selectedCourse]) {
+        state.queues[selectedCourse] = { currentIndex: 0, items: [] };
+      }
+      state.queues[selectedCourse].items.push({ title, url });
+      titleEl.value = '';
+      urlEl.value = '';
+      saveState();
+      renderSessions();
+      renderQueueEditor();
+      showToast('Sesión añadida a la secuencia');
+    });
+
+    document.getElementById('task-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('task-input');
+      const prio = document.getElementById('task-priority').value;
+      const text = input.value.trim();
+      if (!text) return;
+      state.tasks.unshift({ id: 't-' + Date.now(), text, priority: prio, done: false });
+      input.value = '';
+      saveState();
+      renderTasks();
+      showToast('Tarea añadida');
+    });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `dashboard-docente-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('input-import').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = imported;
+          if (!state.weeks || typeof state.weeks !== 'object') {
+            state.weeks = {
+              [todayMondayISO]: {
+                schedule: state.schedule || JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),
+                completedSessions: state.completedSessions || {}
+              }
+            };
+          }
+          saveState();
+          renderWeekBar();
+          renderTabs();
+          renderSessions();
+          renderQueueEditor();
+          renderTasks();
+          showToast('Copia importada correctamente');
+        } catch {
+          showToast('El archivo no es una copia válida');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btn-reset-checks').addEventListener('click', () => {
+      if (!confirm(`¿Desmarcar todas las sesiones impartidas de la semana ${getWeekRangeLabel(currentWeekISO)}? (Las demás semanas, secuencias, notas y tareas no se borrarán.)`)) return;
+      const weekData = ensureWeekData(currentWeekISO);
+      weekData.completedSessions = {};
+      saveState();
+      renderSessions();
+      showToast('Checks de esta semana reiniciados');
+    });
+
+    renderHeaderDate();
+    renderWeekBar();
+    renderTabs();
+    renderSessions();
+    renderQueueEditor();
+    renderTasks();
+  </script>
+</body>
+</html>
